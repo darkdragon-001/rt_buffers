@@ -1,0 +1,31 @@
+[package]
+name = "rt_buffers"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+assert_no_alloc = "1.1"
+nix = { version = "0.31", features = ["mman", "process", "user"] }
+rand = "0.10.1"
+signal-hook = "0.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[features]
+default = []
+metrics = []
+notify = []
+
+[[example]]
+name = "ring_buffer"
+required-features = ["metrics", "notify"]
+
+[[example]]
+name = "triple_buffer"
+required-features = ["metrics", "notify"]
